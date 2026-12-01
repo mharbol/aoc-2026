@@ -2,7 +2,20 @@
   "$schema": "https://raw.githubusercontent.com/LuaLS/vscode-lua/master/setting/schema.json",
   "runtime.version": "Lua 5.5",
   "diagnostics.globals": [],
-  "workspace.library": ["lua/"],
+  "diagnostics.unusedLocalExclude": ["lines"],
+  "diagnostics.neededFileStatus": {
+    "name-style-check": "Opened"
+  },
   "workspace.checkThirdParty": false,
-  "hint.enable": true
+  "hint.enable": true,
+  "nameStyle.config": {
+    "local_function_name_style": "camel_case",
+    "module_name_style": [
+      "snake_case",
+      {
+        "type": "ignore",
+        "param": ["M"]
+      }
+    ]
+  }
 }

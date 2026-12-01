@@ -37,3 +37,6 @@
 
 # cmake
 build/
+
+# files along the way
+example.txt

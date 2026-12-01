@@ -7,7 +7,7 @@ local solve = require('solve')
 ---@param max integer the maximum inclusive value for the integer
 ---@return integer ret the parsed value of the integer if successful
 ---@return string|nil err error if present, nil on success
-local function parse_int(str, curr_num, min, max)
+local function parseInt(str, curr_num, min, max)
     local ret = -1
     local err = nil
     if -1 ~= curr_num then
@@ -30,7 +30,7 @@ end
 ---@param idx integer the current index
 ---@param needed integer the number of additionally needed arguments
 ---@return boolean result true if there are enough arguments, otherwise false
-local function check_args(args, idx, needed)
+local function checkArgs(args, idx, needed)
     return #args >= idx + needed
 end
 
@@ -38,12 +38,12 @@ end
 ---@param opts table the options to return
 ---@param args string[] the command line arguments
 ---@param idx integer the current index parsing
-local function parse_day(opts, args, idx)
-    if not check_args(args, idx, 1) then
+local function parseDay(opts, args, idx)
+    if not checkArgs(args, idx, 1) then
         opts.err = "Error: ran out of arguments while parsing day"
         return
     end
-    local day, err = parse_int(args[idx + 1], opts.day, 1, 12)
+    local day, err = parseInt(args[idx + 1], opts.day, 1, 12)
     opts.day = day
     if err then
         opts.err = "Error while parsing day: " .. err
@@ -54,12 +54,12 @@ end
 ---@param opts table the options to return
 ---@param args string[] the command line arguments
 ---@param idx integer the current index parsing
-local function parse_part(opts, args, idx)
-    if not check_args(args, idx, 1) then
+local function parsePart(opts, args, idx)
+    if not checkArgs(args, idx, 1) then
         opts.err = "Error: ran out of arguments while parsing part"
         return
     end
-    local part, err = parse_int(args[idx + 1], opts.part, 1, 2)
+    local part, err = parseInt(args[idx + 1], opts.part, 1, 2)
     opts.part = part
     if err then
         opts.err = "Error while parsing part: " .. err
@@ -70,8 +70,8 @@ end
 ---@param opts table the options to return
 ---@param args string[] the command line arguments
 ---@param idx integer the current index parsing
-local function parse_file(opts, args, idx)
-    if not check_args(args, idx, 1) then
+local function parseFile(opts, args, idx)
+    if not checkArgs(args, idx, 1) then
         opts.err = "Error: ran out of arguments while parsing file"
         return
     end
@@ -88,7 +88,8 @@ end
 ---@return integer part the part
 ---@return string file the file
 ---@return string err any error
-local function validate_args(opts)
+local function validateArgs(opts)
+    -- TODO
     return opts.day, opts.part, opts.file, opts.err
 end
 
@@ -110,13 +111,13 @@ function parse_args(args)
     while idx <= #args and "" == opts.err do
         local curr_arg = args[idx]
         if "-d" == curr_arg then
-            parse_day(opts, args, idx)
+            parseDay(opts, args, idx)
             idx = idx + 1
         elseif "-p" == curr_arg then
-            parse_part(opts, args, idx)
+            parsePart(opts, args, idx)
             idx = idx + 1
         elseif "-f" == curr_arg then
-            parse_file(opts, args, idx)
+            parseFile(opts, args, idx)
             idx = idx + 1
         else
             opts.err = "Unexpected argument at index " .. idx .. ": " .. curr_arg
@@ -124,7 +125,7 @@ function parse_args(args)
         idx = idx + 1
     end
 
-    return validate_args(opts)
+    return validateArgs(opts)
 end
 
 --- Solve the day and part problem for the given lines.
