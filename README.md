@@ -6,5 +6,5 @@ As always, probably none of these solutions are optimal.
 To keep this year interesting, I am compiling the Lua source code and calling it from my own Lua Interface written in C++.
 
 ## Problems and Rationale
-I will eventually document the days and strategies employed in another markdown file (or maybe this one)...
-Stay tuned!
+I documented my thought process for each day [here](PROBLEMS_DAILY.md).
+Give it a look if you want.
