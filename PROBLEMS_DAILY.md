@@ -15,7 +15,7 @@ The best next instruction is the one you are currently on, the best after that i
 It was actually easier in Lua to find the next best ROYGBV than it was to sort the characters by that metric.
 
 <!--
-## [Day 2](lua/solution/day02.lua) for [Problem 2](https://adventofcode.com/2026/day/2)
+## [Day 3](lua/solution/day03.lua) for [Problem 3](https://adventofcode.com/2026/day/3)
 ## [Day 4](lua/solution/day04.lua) for [Problem 4](https://adventofcode.com/2026/day/4)
 ## [Day 5](lua/solution/day05.lua) for [Problem 5](https://adventofcode.com/2026/day/5)
 ## [Day 6](lua/solution/day06.lua) for [Problem 6](https://adventofcode.com/2026/day/6)
