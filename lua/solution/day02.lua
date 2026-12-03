@@ -25,7 +25,7 @@ local function roygbvToIdx(char)
 end
 
 --- Get roygbv char from an index
----@param idx integer the character
+---@param idx integer the character index
 ---@return roygbvChar char the character
 local function idxToRoygbv(idx)
     return ROYGBV:sub(idx, idx)
