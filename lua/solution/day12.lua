@@ -11,7 +11,7 @@ end
 ---@param lines string[] the lines of the problem
 ---@return integer|string solution the solution
 function M.part2(lines)
-    return "" -- TODO
+    return "" -- This day only has one part!!!!
 end
 
 return M
