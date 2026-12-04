@@ -1,5 +1,4 @@
 # [Advent of Code - 2026](https://adventofcode.com/2026/) Marcus' Version
-
 Here are my notes for every day of 2026's Advent of Code solutions as I did them.
 
 ## [Day 1](lua/solution/day01.lua) for [Problem 1](https://adventofcode.com/2026/day/1)
@@ -14,8 +13,15 @@ I solved part 2 on paper first.
 The best next instruction is the one you are currently on, the best after that is the one the farthest RGB distance away.
 It was actually easier in Lua to find the next best ROYGBV than it was to sort the characters by that metric.
 
-<!--
 ## [Day 3](lua/solution/day03.lua) for [Problem 3](https://adventofcode.com/2026/day/3)
+I waited until the following evening to finish today.
+For part 1, I let the tree I was on be the upper left of any squares and expanded out at each tree to find squares.
+Part 2 was surprising with how well it worked.
+I let the current tree be the leftmost and uppermost if the square was upright and added a `k` (a "kicker") to rotate the square.
+Since the adder went up to the length to the end of the column,
+making the kicker less than row number ensured the current tree was always the leftmost and eliminated the possibility of duplicate squares.
+
+<!--
 ## [Day 4](lua/solution/day04.lua) for [Problem 4](https://adventofcode.com/2026/day/4)
 ## [Day 5](lua/solution/day05.lua) for [Problem 5](https://adventofcode.com/2026/day/5)
 ## [Day 6](lua/solution/day06.lua) for [Problem 6](https://adventofcode.com/2026/day/6)
