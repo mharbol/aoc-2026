@@ -1,5 +1,10 @@
 local M = {}
 
+--- Check that an index of a sequence matches to the same character at each part of the barcode
+---@param sz integer size of the sequence under test
+---@param idx integer index in the sequence to test
+---@param line string the barcode to create
+---@return boolean # true if all characters in the barcode are the same or wildcards, otherwise false
 local function checkSeqSzIdx(sz, idx, line)
     local ch = '?'
     while idx <= #line do
@@ -16,6 +21,10 @@ local function checkSeqSzIdx(sz, idx, line)
     return true
 end
 
+--- Check if a sequence of a given size can create the barcode
+---@param sz integer the size to test
+---@param line string the barcode to produce
+---@return boolean # true if size works, otherwise false
 local function checkSeqSz(sz, line)
     for idx = 1, sz do
         if not checkSeqSzIdx(sz, idx, line) then
@@ -25,6 +34,9 @@ local function checkSeqSz(sz, line)
     return true
 end
 
+--- Compute the size of the smallest sequence
+---@param line string the barcode to print
+---@return integer size the size of the minimum sequence
 local function minSeqSz(line)
     local sz = 1
     while not checkSeqSz(sz, line) do
