@@ -1,9 +1,18 @@
 local M = {}
 
+--- Determine if the row and column are the coordinates for a tree
+---@param row integer the row value
+---@param col integer the column value
+---@param lines string[] the grid
+---@return boolean is_tree true if the value is a tree, false if not or if the coordinates are out of bounds
 local function isTree(row, col, lines)
     return lines[row] and '#' == lines[row]:sub(col, col)
 end
 
+--- Loop over all coordinates, count the number of squares formed by trees.
+---@param lines string[] the grid
+---@param count_squares function tree counting function or each part
+---@return integer count the number of squares
 local function loopAndGetAdd(lines, count_squares)
     local num_rows <const> = #lines
     local num_cols <const> = #lines[1]
