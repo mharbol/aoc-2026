@@ -21,7 +21,7 @@ local function loopAndGetAdd(lines, count_squares)
             if isTree(row, col, lines) then
                 local add_max <const> = math.min(num_rows - row, num_cols - col)
                 for add = 1, add_max do
-                    count = count + count_squares(row, col, add)
+                    count = count + count_squares(row, col, add, num_rows, num_cols)
                 end
             end
         end
@@ -48,27 +48,18 @@ end
 ---@param lines string[] the lines of the problem
 ---@return integer|string solution the solution
 function M.part2(lines)
-    local num_rows <const> = #lines
-    local num_cols <const> = #lines[1]
-    local count = 0
-    for row = 1, num_rows do
-        for col = 1, num_cols do
-            if isTree(row, col, lines) then
-                local add_max <const> = math.min(num_rows - row, num_cols - col)
-                for add = 1, add_max do
-                    for k = 0, row - 1 do
-                        if isInBoundsTree(row - k, col + add, num_rows, num_cols, lines) and
-                            isInBoundsTree(row + add, col + k, num_rows, num_cols, lines) and
-                            isInBoundsTree(row + add - k, col + add + k, num_rows, num_cols, lines)
-                        then
-                            count = count + 1
-                        end
-                    end
-                end
+    return loopAndGetAdd(lines, function(row, col, add, num_rows, num_cols)
+        local count = 0
+        for k = 0, row - 1 do
+            if isInBoundsTree(row - k, col + add, num_rows, num_cols, lines) and
+                isInBoundsTree(row + add, col + k, num_rows, num_cols, lines) and
+                isInBoundsTree(row + add - k, col + add + k, num_rows, num_cols, lines)
+            then
+                count = count + 1
             end
         end
-    end
-    return count
+        return count
+    end)
 end
 
 return M
