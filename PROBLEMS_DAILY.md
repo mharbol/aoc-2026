@@ -23,8 +23,14 @@ making the kicker less than row number ensured the current tree was always the l
 I realize that part 1 is the same as part 2 when the kicker is always zero,
 but I'll keep the two different implementations so part 1 does not create a bunch of needless loops.
 
-<!--
 ## [Day 4](lua/solution/day04.lua) for [Problem 4](https://adventofcode.com/2026/day/4)
+Today went very smoothly.
+In part 1, I tested potential sequence sizes by testing all characters in the barcode at the corresponding positions in the sequence.
+If they were all the same character (ignoring `?`s) then that position in a sequence of that size was valid.
+From there, I increased the sequence size until one passed.
+For part 2, I was worried that simply concatenating all the barcodes and calculating would be very slow, but it ran super quickly.
+
+<!--
 ## [Day 5](lua/solution/day05.lua) for [Problem 5](https://adventofcode.com/2026/day/5)
 ## [Day 6](lua/solution/day06.lua) for [Problem 6](https://adventofcode.com/2026/day/6)
 ## [Day 7](lua/solution/day07.lua) for [Problem 7](https://adventofcode.com/2026/day/7)
