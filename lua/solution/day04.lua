@@ -48,7 +48,7 @@ end
 ---@param lines string[] the lines of the problem
 ---@return integer|string solution the solution
 function M.part2(lines)
-    return "" -- TODO
+    return minSeqSz(table.concat(lines))
 end
 
 return M
