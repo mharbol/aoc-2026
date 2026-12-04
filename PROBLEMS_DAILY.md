@@ -20,6 +20,8 @@ Part 2 was surprising with how well it worked.
 I let the current tree be the leftmost and uppermost if the square was upright and added a `k` (a "kicker") to rotate the square.
 Since the adder went up to the length to the end of the column,
 making the kicker less than row number ensured the current tree was always the leftmost and eliminated the possibility of duplicate squares.
+I realize that part 1 is the same as part 2 when the kicker is always zero,
+but I'll keep the two different implementations so part 1 does not create a bunch of needless loops.
 
 <!--
 ## [Day 4](lua/solution/day04.lua) for [Problem 4](https://adventofcode.com/2026/day/4)
