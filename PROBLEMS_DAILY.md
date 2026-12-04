@@ -29,6 +29,7 @@ In part 1, I tested potential sequence sizes by testing all characters in the ba
 If they were all the same character (ignoring `?`s) then that position in a sequence of that size was valid.
 From there, I increased the sequence size until one passed.
 For part 2, I was worried that simply concatenating all the barcodes and calculating would be very slow, but it ran super quickly.
+This one would be fun to do with iterators.
 
 <!--
 ## [Day 5](lua/solution/day05.lua) for [Problem 5](https://adventofcode.com/2026/day/5)
