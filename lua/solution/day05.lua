@@ -55,13 +55,25 @@ local function doOps(n, ops, times, results)
     end
 end
 
+local function getAll4DigitResults(n, ops, results)
+    if 10000 <= n or results[n] then
+        return
+    end
+    results[n] = true
+    for _, op in ipairs(ops) do
+        getAll4DigitResults(op(n), ops, results)
+    end
+end
+
 --- Solution to Day 5 part 1
 ---@param lines string[] the lines of the problem
 ---@return integer|string solution the solution
 function M.part1(lines)
     local ops = parseOps(split(lines[1], ' '))
     local results = {}
+
     doOps(0, ops, 3, results)
+
     local acc = 0
     for val, _ in pairs(results) do
         acc = acc + val
@@ -73,7 +85,16 @@ end
 ---@param lines string[] the lines of the problem
 ---@return integer|string solution the solution
 function M.part2(lines)
-    return "" -- TODO
+    local ops = parseOps(split(lines[1], ' '))
+    local results = {}
+
+    getAll4DigitResults(0, ops, results)
+
+    local acc = 0
+    for val, _ in pairs(results) do
+        acc = acc + val
+    end
+    return acc
 end
 
 return M
