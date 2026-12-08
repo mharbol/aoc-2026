@@ -1,12 +1,5 @@
+local aoc = require('aoc')
 local M = {}
-
-local function split(str, sep)
-    local items = {}
-    for match in string.gmatch(str, '([^' .. sep .. ']+)') do
-        table.insert(items, match)
-    end
-    return items
-end
 
 local function parseOps(operations)
     local funcs = {}
@@ -69,7 +62,7 @@ end
 ---@param lines string[] the lines of the problem
 ---@return integer|string solution the solution
 function M.part1(lines)
-    local ops = parseOps(split(lines[1], ' '))
+    local ops = parseOps(aoc.split(lines[1], ' '))
     local results = {}
 
     doOps(0, ops, 3, results)
@@ -85,7 +78,7 @@ end
 ---@param lines string[] the lines of the problem
 ---@return integer|string solution the solution
 function M.part2(lines)
-    local ops = parseOps(split(lines[1], ' '))
+    local ops = parseOps(aoc.split(lines[1], ' '))
     local results = {}
 
     getAll4DigitResults(0, ops, results)
