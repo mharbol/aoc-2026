@@ -1,12 +1,6 @@
-local M = {}
+local aoc = require('aoc')
 
-local function split(str, sep)
-    local items = {}
-    for match in string.gmatch(str, '([^' .. sep .. ']+)') do
-        table.insert(items, match)
-    end
-    return items
-end
+local M = {}
 
 --- comment
 --- @param lines any
@@ -15,7 +9,7 @@ local function parseGrid(lines)
     local grid = {}
     for _, line in ipairs(lines) do
         local from <const> = line:sub(1, line:find('-', 1, true) - 1)
-        local to <const> = split(line:sub(line:find('-', 1, true) + 1, -1), ',')
+        local to <const> = aoc.split(line:sub(line:find('-', 1, true) + 1, -1), ',')
         if nil == grid[from] then
             grid[from] = {}
         end
