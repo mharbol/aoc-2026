@@ -1,16 +1,10 @@
-local M = {}
+local aoc = require('aoc')
 
-local function split(str, sep)
-    local items = {}
-    for match in string.gmatch(str, '([^' .. sep .. ']+)') do
-        table.insert(items, match)
-    end
-    return items
-end
+local M = {}
 
 local function doLocationAt(line_strs, locations)
     local location <const> = line_strs[1]
-    local coords <const> = split(line_strs[#line_strs], ',')
+    local coords <const> = aoc.split(line_strs[#line_strs], ',')
     local x <const> = math.tointeger(coords[1])
     local y <const> = math.tointeger(coords[2])
     locations[location] = { x = x, y = y }
@@ -24,7 +18,7 @@ local function doLocationFrom(line_strs, locations)
     if nil == from_coords then
         return false
     else
-        local coord_adders <const> = split(line_strs[3], ',')
+        local coord_adders <const> = aoc.split(line_strs[3], ',')
         local dx <const> = math.tointeger(coord_adders[1])
         local dy <const> = math.tointeger(coord_adders[2])
         locations[location] = { x = from_coords.x + dx, y = from_coords.y + dy }
@@ -60,7 +54,7 @@ end
 local function parseAllLocations(lines)
     local lines_arrs = {}
     for _, line in ipairs(lines) do
-        table.insert(lines_arrs, split(line, ' '))
+        table.insert(lines_arrs, aoc.split(line, ' '))
     end
 
     local locations = {}
@@ -75,7 +69,7 @@ local function parseAllLocations(lines)
         old_len = #lines_arrs
         lines_arrs = new_lines
     end
-    return locations
+    return locations, lines_arrs
 end
 
 --- Solution to Day 7 part 1
@@ -90,6 +84,10 @@ end
 ---@param lines string[] the lines of the problem
 ---@return integer|string solution the solution
 function M.part2(lines)
+    local locations, lines_arrs = parseAllLocations(lines)
+    for key, value in pairs(lines_arrs) do
+        print(table.concat(value, ' '))
+    end
     return "" -- TODO
 end
 
