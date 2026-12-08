@@ -57,6 +57,10 @@ local function reduceGrid(grid)
     end
 end
 
+local function assignCoordinates(coords, grid)
+    return false
+end
+
 --- Solution to Day 6 part 1
 ---@param lines string[] the lines of the problem
 ---@return integer|string solution the solution
@@ -70,6 +74,12 @@ end
 ---@param lines string[] the lines of the problem
 ---@return integer|string solution the solution
 function M.part2(lines)
+    local grid = parseGrid(lines)
+    local coords = {}
+    coords['11,20'] = '1'
+    coords['10,22'] = '2'
+    coords['12,20'] = '3'
+    assignCoordinates(coords, grid)
     return "" -- TODO
 end
 
