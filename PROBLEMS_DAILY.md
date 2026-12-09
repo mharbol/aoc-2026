@@ -34,11 +34,66 @@ This one would be fun to do with iterators.
 ## [Day 8](lua/solution/day08.lua) for [Problem 8](https://adventofcode.com/2026/day/8)
 I leaned into how math heavy today was.
 Therefore my part 1 solution worked first try on my part 2 solution.
+
+
 <details>
 <summary>Math-heavy explanation follows:</summary>
-    At every "step" in the solution, you add that step number of characters to the expanded sequence.
-    If $k$ is
+
+At every "step" in the solution, we add that step's number of characters to the expanded sequence.
+If $k$ is the number of characters in the seed,
+then at step $1$ there are $k + 1$ elements in the expanded sequence.
+At step $2$ there are $k + 1 + 2$ elements.
+At step $n$ there are $k + 1 + 2 + ... + n$ elements in the expanded sequence.
+If we let $I$ be the length of our final sequence (as well as the maximum index of a character expanded after $N$ steps) for $I \in \mathbb{Z^+}; N \in \mathbb{Z^+}$,
+then with the <a href="https://en.wikipedia.org/wiki/Triangular_number">triangular number formula</a> we get:
+
+$$I = k + \frac{N (N + 1)}{2}$$
+
+where $N$ is the number of steps taken to complete that sequence.
+
+If our current index is $i \in \mathbb{Z^+}; i \le I$, we can find the smallest value of $I$ by first solving for $N$.
+Using the previous formula, we know:
+
+$$N^2 + N + 2(k - i) \le 0$$.
+
+So with the <a href="https://en.wikipedia.org/wiki/Quadratic_formula">quadratic formula</a> we get:
+
+$$N = \left\lceil \frac{1 + \sqrt{1 + 8 (i + k)}}{2} \right\rceil$$.
+
+We then compute $I$ using the triangular number formula.
+In Lua it looks like this:
+
+```lua
+local N <const> = math.ceil((math.sqrt(1 + 8 * (i - k)) - 1) / 2)
+local I <const> = k + (N * (N + 1)) // 2
+```
+
+Since $i \le I$ and $I$ is the smallest possible length of the sequence,
+then a corresponding index must be $I - i$ ahead of $N$ in the final sequence.
+That mean that the character at $i$ is the same as the character at $N + I - i$.
+If this value is in the span of the seed value, we know the index.
+If it is greater, we can repeat the process on the new index until the result is in range.
+In Lua:
+
+```lua
+local function getLowerIndex(i, k)
+    if i <= k then
+        return i
+    else
+        local N <const> = math.ceil((math.sqrt(1 + 8 * (i - k)) - 1) / 2)
+        local I <const> = k + (N * (N + 1)) // 2
+        -- This is a test to see if the `i` value is in bounds
+        -- assert((k + (N * (N - 1)) // 2) <= i and i <= I,
+        --     "Fail 'I' check: I: " .. I .. ' I_less: ' .. (k + (N * (N - 1)) // 2) .. ' i: ' .. i)
+        return getLowerIndex(N + (I - i), k)
+    end
+end
+```
+
+Hopefully that is enough to solve it.
+
 </details>
+
 
 <!--
 ## [Day 5](lua/solution/day05.lua) for [Problem 5](https://adventofcode.com/2026/day/5)
