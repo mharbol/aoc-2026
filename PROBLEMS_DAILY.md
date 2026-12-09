@@ -31,11 +31,19 @@ From there, I increased the sequence size until one passed.
 For part 2, I was worried that simply concatenating all the barcodes and calculating would be very slow, but it ran super quickly.
 This one would be fun to do with iterators.
 
+## [Day 8](lua/solution/day08.lua) for [Problem 8](https://adventofcode.com/2026/day/8)
+I leaned into how math heavy today was.
+Therefore my part 1 solution worked first try on my part 2 solution.
+<details>
+<summary>Math-heavy explanation follows:</summary>
+    At every "step" in the solution, you add that step number of characters to the expanded sequence.
+    If $k$ is
+</details>
+
 <!--
 ## [Day 5](lua/solution/day05.lua) for [Problem 5](https://adventofcode.com/2026/day/5)
 ## [Day 6](lua/solution/day06.lua) for [Problem 6](https://adventofcode.com/2026/day/6)
 ## [Day 7](lua/solution/day07.lua) for [Problem 7](https://adventofcode.com/2026/day/7)
-## [Day 8](lua/solution/day08.lua) for [Problem 8](https://adventofcode.com/2026/day/8)
 ## [Day 9](lua/solution/day09.lua) for [Problem 9](https://adventofcode.com/2026/day/9)
 ## [Day 10](lua/solution/day10.lua) for [Problem 10](https://adventofcode.com/2026/day/10)
 ## [Day 11](lua/solution/day11.lua) for [Problem 11](https://adventofcode.com/2026/day/11)
