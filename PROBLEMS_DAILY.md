@@ -58,7 +58,7 @@ $$N^2 + N + 2(k - i) \le 0$$.
 
 So with the <a href="https://en.wikipedia.org/wiki/Quadratic_formula">quadratic formula</a> we get:
 
-$$N = \left\lceil \frac{1 + \sqrt{1 + 8 (i + k)}}{2} \right\rceil$$.
+$$N = \left\lceil \frac{1 + \sqrt{1 + 8 (i - k)}}{2} \right\rceil$$.
 
 We then compute $I$ using the triangular number formula.
 In Lua it looks like this:
