@@ -69,7 +69,8 @@ local I <const> = k + (N * (N + 1)) // 2
 ```
 
 Since $i \le I$ and $I$ is the smallest possible length of the sequence,
-then a corresponding index must be $I - i$ ahead of $N$ in the final sequence.
+then a corresponding index must be $I - i$ ahead of $N$ in the final sequence
+(given that at each step, we append index $1$ through $N$ to the sequence in reverse order).
 That mean that the character at $i$ is the same as the character at $N + I - i$.
 If this value is in the span of the seed value, we know the index.
 If it is greater, we can repeat the process on the new index until the result is in range.
