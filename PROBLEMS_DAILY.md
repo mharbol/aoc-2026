@@ -84,7 +84,7 @@ local function getLowerIndex(i, k)
         local N <const> = math.ceil((math.sqrt(1 + 8 * (i - k)) - 1) / 2)
         local I <const> = k + (N * (N + 1)) // 2
         -- This is a test to see if the `i` value is in bounds
-        -- assert((k + (N * (N - 1)) // 2) <= i and i <= I,
+        -- assert((k + (N * (N - 1)) // 2) < i and i <= I,
         --     "Fail 'I' check: I: " .. I .. ' I_less: ' .. (k + (N * (N - 1)) // 2) .. ' i: ' .. i)
         return getLowerIndex(N + (I - i), k)
     end
