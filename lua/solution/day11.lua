@@ -2,48 +2,50 @@ local M = {}
 
 local aoc = require('aoc')
 
-local function parseForwardOperation(chars)
-    if '+' == chars[4] then
-        local rhs <const> = math.tointeger(chars[5])
-        return function(acc) return acc + rhs end
+--- Parse the condition which activates this line. If there is no condition, then it defaults to true.
+---@param tokens string[] the tokens of this input line
+---@return fun(acc: integer): boolean # returns true if the condition is met, otherwise false
+local function parseCondition(tokens)
+    if 5 == #tokens then -- no condition case
+        ---@diagnostic disable-next-line: unused-local
+        return function(acc) return true end
     else
-        local lhs <const> = math.tointeger(chars[3])
-        return function(acc) return lhs - acc end
-    end
-end
-
-local function parseCondition(chars)
-    local rhs <const> = math.tointeger(chars[9])
-    if '<' == chars[8] then
-        return function(acc) return acc < rhs end
-    else
-        return function(acc) return acc > rhs end
-    end
-end
-
-local function parseForwardInstruction(line)
-    local chars <const> = aoc.split(line, ' ')
-    local forward_func <const> = parseForwardOperation(chars)
-    if 5 == #chars then
-        return forward_func
-    else
-        local condition <const> = parseCondition(chars)
-        return function(acc)
-            if condition(acc) then
-                return forward_func(acc)
-            else
-                return acc
-            end
+        local rhs <const> = math.tointeger(tokens[9])
+        if '<' == tokens[8] then
+            return function(acc) return acc < rhs end
+        else
+            return function(acc) return acc > rhs end
         end
     end
 end
 
-local function parseForwardLines(lines)
-    local operations = {}
-    for _, line in ipairs(lines) do
-        table.insert(operations, parseForwardInstruction(line))
+--- Parse the forward operation this line specifies.
+---@param tokens string[] the tokens of this input line
+---@return fun(acc: integer): integer # returns the result of the operation
+local function parseForwardOperation(tokens)
+    if '+' == tokens[4] then
+        local rhs <const> = math.tointeger(tokens[5])
+        return function(acc) return acc + rhs end
+    else
+        local lhs <const> = math.tointeger(tokens[3])
+        return function(acc) return lhs - acc end
     end
-    return operations
+end
+
+--- Parse the line of the input to its corresponding direct instruction
+---@param line string the line of the input
+---@return fun(acc: integer): integer # function representing the forward result for this line
+local function parseForwardInstruction(line)
+    local tokens <const> = aoc.split(line, ' ')
+    local forward_op <const> = parseForwardOperation(tokens)
+    local condition <const> = parseCondition(tokens)
+    return function(acc)
+        if condition(acc) then
+            return forward_op(acc)
+        else
+            return acc
+        end
+    end
 end
 
 --- Solution to Day 11 part 1
@@ -51,8 +53,8 @@ end
 ---@return integer|string solution the solution
 function M.part1(lines)
     local acc = 2026
-    for _, fwd_op in ipairs(parseForwardLines(lines)) do
-        acc = fwd_op(acc)
+    for _, line in ipairs(lines) do
+        acc = parseForwardInstruction(line)(acc)
     end
     return acc
 end
