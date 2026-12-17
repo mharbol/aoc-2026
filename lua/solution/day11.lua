@@ -2,14 +2,11 @@ local M = {}
 
 local aoc = require('aoc')
 
---- Parse the condition which activates this line. If there is no condition, then it defaults to true.
+--- Parse the condition which activates this line. If there is no condition, then it returns nil.
 ---@param tokens string[] the tokens of this input line
----@return fun(acc: integer): boolean # returns true if the condition is met, otherwise false
+---@return (fun(acc: integer): boolean)? # function returning true if the condition is met, otherwise false. nil if no condition
 local function parseCondition(tokens)
-    if 5 == #tokens then -- no condition case
-        ---@diagnostic disable-next-line: unused-local
-        return function(acc) return true end
-    else
+    if 9 == #tokens then
         local rhs <const> = math.tointeger(tokens[9])
         if '<' == tokens[8] then
             return function(acc) return acc < rhs end
@@ -39,11 +36,11 @@ local function parseForwardInstruction(line)
     local tokens <const> = aoc.split(line, ' ')
     local forward_op <const> = parseForwardOperation(tokens)
     local condition <const> = parseCondition(tokens)
-    return function(acc)
-        if condition(acc) then
-            return forward_op(acc)
-        else
-            return acc
+    if not condition then
+        return forward_op
+    else
+        return function(acc)
+            return condition(acc) and forward_op(acc) or acc
         end
     end
 end
