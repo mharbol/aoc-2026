@@ -1,6 +1,7 @@
 local M = {}
 
 local aoc = require('aoc')
+local span = require('aoc.spans').span
 
 --- Parse the condition which activates this line. If there is no condition, then it returns nil.
 ---@param tokens string[] the tokens of this input line
